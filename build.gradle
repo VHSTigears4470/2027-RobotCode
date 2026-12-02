@@ -60,6 +60,8 @@ dependencies {
     implementation project(":libs:motors")
     implementation project(":libs:sim")
     implementation project(":libs:swerve")
+    implementation project(":libs:vision")
+
 
     annotationProcessor wpi.java.deps.wpilibAnnotations()
     implementation wpi.java.deps.wpilib()
@@ -92,6 +94,10 @@ application.mainClass = ROBOT_MAIN_CLASS
 deployArtifact.configureApplication(application)
 wpi.java.configureApplication(application)
 wpi.java.configureTestTasks(test)
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
 
 jar {
     from('src') { into 'backup/src' }
